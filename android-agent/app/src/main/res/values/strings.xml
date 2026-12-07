@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Redteam Agent</string>
+    <string name="endpoint_hint">http://192.168.1.10:7080</string>
+    <string name="token_hint">Paste the token from make token</string>
+    <string name="engagement_hint">Optional engagement id</string>
+</resources>

@@ -1,0 +1,31 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Local runtime / secrets
+data/
+.env
+.env.*
+*.token
+
+# Exports
+findings.json
+findings.csv
+*.md.export
+
+# Android / Gradle
+android-agent/.gradle/
+android-agent/build/
+android-agent/app/build/
+android-agent/local.properties
+android-agent/signing.properties
+android-agent/release.jks
+android-agent/*.jks
+*.keystore
+
+# OS/editor
+.DS_Store
+.idea/
+.vscode/

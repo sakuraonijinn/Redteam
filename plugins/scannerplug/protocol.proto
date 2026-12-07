@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+package redteam.scanner;
+
+// Source of truth for the runtime descriptor built in proto.py. We build the
+// descriptor in Python so no protoc/grpcio-tools step is needed on aarch64.
+service Scanner {
+  rpc StreamScan(ScanRequest) returns (stream ScanProgress);
+}
+
+message ScanRequest {
+  repeated string targets = 1;
+  bool dry_run = 2;
+  double rate_limit_rps = 3;
+  double connect_timeout = 4;
+  // Live (non-dry-run) scanning must be explicitly opted into.
+  bool live = 5;
+  string engagement_id = 6;
+}
+
+message ScanProgress {
+  string scan_id = 1;
+  string target = 2;
+  string stage = 3;
+  string status = 4;
+  string severity = 5;
+  string kind = 6;
+  string evidence = 7;
+  bool done = 8;
+}

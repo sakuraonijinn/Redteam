@@ -1,0 +1,51 @@
+plugins {
+    id 'com.android.application'
+}
+
+def signingProps = new Properties()
+def signingFile = rootProject.file('signing.properties')
+if (signingFile.exists()) {
+    signingFile.withInputStream { stream -> signingProps.load(stream) }
+}
+
+android {
+    namespace 'com.redteamlab.agent'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.redteamlab.agent"
+        minSdk 23
+        targetSdk 34
+        versionCode 5
+        versionName "0.1.4"
+    }
+
+    signingConfigs {
+        release {
+            def store = signingProps.getProperty('RELEASE_STORE_FILE')
+            if (store) {
+                storeFile rootProject.file(store)
+                storePassword signingProps.getProperty('RELEASE_STORE_PASSWORD')
+                keyAlias signingProps.getProperty('RELEASE_KEY_ALIAS')
+                keyPassword signingProps.getProperty('RELEASE_KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            minifyEnabled false
+            signingConfig signingConfigs.debug
+        }
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
